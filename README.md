@@ -12,6 +12,7 @@ El asistente que pregunta nombre/motivo y la traducción de llamadas están en i
 - [`docs/`](docs/README.md): evolución, mediciones y alcance de las verificaciones.
 - [`research/audio-lab/`](research/audio-lab/README.md): proyecto Android independiente para reconocimiento y traducción locales; incluye variantes de preparación de modelos y ejecución sin permiso de Internet.
 - `research/audio-research/`: diagnóstico acotado de audio telefónico para un proceso shell. No forma parte del APK de Velo.
+- [`tools/apn-itinerancia/`](tools/apn-itinerancia/README.md): script del Mac que corrige por adb la APN en itinerancia y agente de launchd que lo lanza solo. No forma parte del APK.
 
 Las evidencias indican la versión sobre la que se midieron. Los archivos de validación conservan los hashes de las entregas locales; no deben interpretarse como hashes de un binario recompilado o de los ZIP de código que genera GitHub. No se incluyen claves de firma, configuración del SDK local, cachés de compilación, bases de datos de llamadas ni capturas del dispositivo.
 
@@ -29,7 +30,7 @@ En Windows:
 
 El APK está en `app/build/outputs/apk/release/app-release.apk`.
 
-La entrega personal usa la clave de desarrollo local de este ordenador para permitir actualizar la primera instalación sin borrar sus datos. No se incluye ninguna clave privada en el proyecto. Si se compila en otra máquina con otra clave, Android no permitirá actualizar la instalación existente: conservar y restaurar los datos mediante la exportación JSON antes de una reinstalación. Para publicar o distribuir a otras personas debe configurarse una clave de firma dedicada.
+La entrega personal usa la clave de desarrollo local de este ordenador para permitir actualizar la primera instalación sin borrar sus datos. En otro equipo, guardar esa `debug.keystore` fuera del repositorio y añadir su ruta a `local.properties` como `velo.keystore=/ruta/debug.keystore` (o en la variable `VELO_KEYSTORE`); la compilación firma entonces con ella sin tocar la clave de depuración propia del equipo. Comprobar el certificado con `apksigner verify --print-certs` antes de instalar. No se incluye ninguna clave privada en el proyecto. Si se compila en otra máquina con otra clave, Android no permitirá actualizar la instalación existente: conservar y restaurar los datos mediante la exportación JSON antes de una reinstalación. Para publicar o distribuir a otras personas debe configurarse una clave de firma dedicada.
 
 ## Código
 
@@ -44,8 +45,9 @@ La entrega personal usa la clave de desarrollo local de este ordenador para perm
 - `Telephony.kt`: contactos, clasificación de identidad, respuestas al sistema y notificaciones.
 - `MainActivity.kt`: inicio, listas, reglas, carpetas, horarios, registro y simulador.
 - `SettingsScreen.kt`: perfiles, preferencias, copias y privacidad.
+- `RoamingData.kt`: detección de datos móviles en itinerancia sin IPv4, aviso y acceso a la APN.
 - `Theme.kt`: colores, tipografía y barras del sistema.
-- `src/test`: 83 pruebas de lógica, formatos, cachés y diagnóstico de permisos.
+- `src/test`: 93 pruebas de lógica, formatos, cachés, diagnóstico de permisos y vigilancia de datos en itinerancia.
 - `src/androidTest`: 29 pruebas funcionales y escenarios medidos de 100.000/1.000.000 de registros y 5.000 reglas, sin llamadas y con almacenamiento aislado.
 
 No incluye ConnectionService de pruebas, generador de llamadas, marcador, permisos para realizar llamadas, servicio InCallService ni permiso de Internet.
@@ -58,6 +60,18 @@ El funcionamiento con identidades privadas depende de las llamadas que Android e
 
 Los filtros trabajan sin red. No se envían contactos a un servidor. Las copias JSON contienen listas, carpetas, perfiles y preferencias; excluyen PIN e historial. Las copias internas desaparecen al desinstalar. Exportar para conservarlas.
 
+## Datos en itinerancia (0.4.4, en desarrollo, sin publicar)
+
+En el OPPO, cada actualización del sistema devuelve la APN de datos a IPv4/IPv6 en itinerancia. Fuera de la red propia, la conexión queda entonces solo con IPv6 y sin NAT64, es decir, sin Internet útil. Android reserva la escritura de APN a apps del sistema y del operador, así que Velo no puede corregirla; lo que hace es detectarlo y llevar al usuario a la pantalla.
+
+- **Detección.** Una red móvil con Internet, en itinerancia, sin dirección IPv4 y sin prefijo NAT64. No lee la tabla de APN ni necesita permisos nuevos: `ACCESS_NETWORK_STATE` y `RECEIVE_BOOT_COMPLETED` ya los aportaba WorkManager.
+- **Cuándo se comprueba.** 90 segundos después de arrancar el móvil (una actualización siempre reinicia), al abrir Velo, cuando aparecen los datos móviles y cada tres horas. No hay servicio permanente: son tareas de WorkManager y un aviso de red de un solo uso que Android entrega a un receptor.
+- **Aviso.** Una notificación por episodio en el canal «Datos en itinerancia», repetida cada 24 horas mientras dure; se retira cuando Velo vuelve a ver datos móviles sanos. Al tocarla se abre la APN.
+- **Acceso a la APN.** También desde **Ajustes → Datos móviles → Abrir la APN de datos**. Si Android deja leer qué APN está en uso, se abre directamente su editor; si no (lo normal en una app sin privilegios), se abre la lista de APN de la SIM de datos. En el editor, poner el protocolo de itinerancia (roaming) en IPv4 y guardar.
+- Se desactiva con **Vigilar los datos en itinerancia**. El ajuste viaja en la copia JSON.
+
+Verificado solo con pruebas JVM, compilación de entrega y lint. No se ha instalado ni observado en un dispositivo: faltan por comprobar la entrega del aviso de red con las restricciones de ColorOS y qué pantalla abre el acceso a la APN desde una app sin privilegios. La corrección automática por adb está en [`tools/apn-itinerancia/`](tools/apn-itinerancia/README.md).
+
 ## Historial y estadísticas (0.2.0)
 
 La retención `0` significa **Sin límite**, sin caducidad ni tope de entradas. La primera actualización desde 0.1.x activa este modo y conserva los demás ajustes. Las entradas anteriores se migran desde SharedPreferences a `files/velo-history.db` en una transacción idempotente; el origen se retira solo después de confirmar el destino. No se pueden recuperar registros que la versión antigua ya hubiera eliminado.
@@ -66,7 +80,7 @@ El historial se consulta por páginas de 100 entradas con cursor de fecha e iden
 
 Las estadísticas usan resúmenes diarios y horarios, y un ranking de números, actualizados mediante triggers en la misma transacción que los registros originales. Se conservan todas las llamadas y todos sus campos. Las consultas de periodos con límites parciales completan los extremos desde el historial original. Los resúmenes se reconstruyen si cambia la zona horaria. Una caché de seis resultados se invalida por revisión de la base de datos y zona horaria, incluidas inserciones, borrados y caducidad. En Android 15+ las lecturas consistentes no reservan la conexión de escritura.
 
-La decisión de llamada no consulta el historial si la excepción por repetición está desactivada. Solo consulta contactos cuando pueden cambiar el resultado. Las reglas exactas usan índices en memoria, los patrones se preparan una vez por configuración y la configuración JSON validada se reutiliza hasta que cambia. El registro y las notificaciones se ejecutan en una cola independiente después de responder a Telecom; una caché de hasta 256 números recientes cubre el intervalo previo a la escritura sin mezclar privados. No se mantiene un servicio permanente ni una tarea de sondeo.
+La decisión de llamada no consulta el historial si la excepción por repetición está desactivada. Solo consulta contactos cuando pueden cambiar el resultado. Las reglas exactas usan índices en memoria, los patrones se preparan una vez por configuración y la configuración JSON validada se reutiliza hasta que cambia. El registro y las notificaciones se ejecutan en una cola independiente después de responder a Telecom; una caché de hasta 256 números recientes cubre el intervalo previo a la escritura sin mezclar privados. El filtrado no mantiene un servicio permanente ni una tarea de sondeo.
 
 Los índices y resúmenes añaden espacio en disco a cambio de reducir lecturas y CPU. El historial permanente sigue creciendo en disco; la memoria del listado y las cachés están acotadas. Las mediciones documentadas son consultas sobre datos aislados y no una garantía de latencia para todas las distribuciones, teléfonos o estados térmicos.
 

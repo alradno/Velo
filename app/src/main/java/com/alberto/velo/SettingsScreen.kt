@@ -58,6 +58,13 @@ import java.time.format.DateTimeFormatter
             Info(if (settings.retentionDays == 0) "No se borra por antigüedad ni por cantidad. Se conserva en este móvil hasta que lo borres o elimines los datos de Velo." else "Los registros anteriores al plazo se eliminan al guardar nuevas llamadas. Elige Sin límite para conservarlos todos.")
             VOutlinedButton(activity::exportHistory, Modifier.fillMaxWidth()) { Text("Exportar historial · CSV") }
         } }
+        item { Section("Datos móviles") }
+        item { Panel {
+            Toggle("Vigilar los datos en itinerancia", "Avisa si los datos móviles se conectan fuera de tu red sin IPv4", settings.roamingWatch, { activity.save(state.copy(settings = settings.copy(roamingWatch = it))); RoamingWatch.apply(activity, it); if (it) activity.requestNotifications() })
+            Text(remember(activity.statusRevision) { RoamingPolicy.status(RoamingWatch.links(activity)) }, fontSize = 12.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            VTonalButton({ if (!RoamingWatch.openApn(activity)) activity.toast("No se pudo abrir la APN") }, Modifier.fillMaxWidth()) { Text("Abrir la APN de datos") }
+            Info("Una actualización del sistema puede devolver la APN a IPv4/IPv6 en itinerancia y dejarte sin Internet fuera de tu red. En la APN, pon el protocolo de itinerancia (roaming) en IPv4 y guarda. Android no deja a Velo cambiarlo por ti.")
+        } }
         item { Section("Copias y portabilidad") }
         item { Panel {
             Toggle("Copia local diaria", "Android ejecuta la tarea de forma aproximada; no se sube a la nube", settings.dailyBackup, { activity.save(state.copy(settings = settings.copy(dailyBackup = it))) })

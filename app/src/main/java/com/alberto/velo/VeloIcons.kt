@@ -19,7 +19,8 @@ object VeloIcons {
     val Tune = glyph("Reglas","M4 6 H7 M11 6 H20 M4 12 H13 M17 12 H20 M4 18 H7 M11 18 H20 M11 6 A2 2 0 1 1 7 6 A2 2 0 1 1 11 6 M17 12 A2 2 0 1 1 13 12 A2 2 0 1 1 17 12 M11 18 A2 2 0 1 1 7 18 A2 2 0 1 1 11 18")
     val Schedule = glyph("Ritmo","M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 M12 6 V12 L16 14")
     val History = glyph("Actividad","M5.07 16 A8 8 0 1 0 6.34 6.34 L4 8.68 M4 4.5 V8.68 H8.18 M12 7.5 V12 L15 14")
-    val Settings = glyph("Preferencias","M5 5 H19 V19 H5 Z M8 9 H16 M8 15 H16 M10 7 V11 M14 13 V17")
+    // Eight trapezoid teeth between two concentric circles (radii 9.3 and 6.9) around a 2.8 hub; one tooth points up.
+    val Settings = glyph("Preferencias","M10.45 5.28 L10.71 2.79 A9.3 9.3 0 0 1 13.29 2.79 L13.55 5.28 A6.9 6.9 0 0 1 15.66 6.15 L17.6 4.57 A9.3 9.3 0 0 1 19.43 6.4 L17.85 8.34 A6.9 6.9 0 0 1 18.72 10.45 L21.21 10.71 A9.3 9.3 0 0 1 21.21 13.29 L18.72 13.55 A6.9 6.9 0 0 1 17.85 15.66 L19.43 17.6 A9.3 9.3 0 0 1 17.6 19.43 L15.66 17.85 A6.9 6.9 0 0 1 13.55 18.72 L13.29 21.21 A9.3 9.3 0 0 1 10.71 21.21 L10.45 18.72 A6.9 6.9 0 0 1 8.34 17.85 L6.4 19.43 A9.3 9.3 0 0 1 4.57 17.6 L6.15 15.66 A6.9 6.9 0 0 1 5.28 13.55 L2.79 13.29 A9.3 9.3 0 0 1 2.79 10.71 L5.28 10.45 A6.9 6.9 0 0 1 6.15 8.34 L4.57 6.4 A9.3 9.3 0 0 1 6.4 4.57 L8.34 6.15 A6.9 6.9 0 0 1 10.45 5.28 Z M14.8 12 A2.8 2.8 0 1 1 9.2 12 A2.8 2.8 0 1 1 14.8 12")
     val Lock = glyph("Privacidad","M7 10 V7 A5 5 0 0 1 17 7 V10 M5 10 H19 V21 H5 Z M12 14 V17")
     val Block = glyph("Bloquear","M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 M6 6 L18 18")
     val FavoriteBorder = glyph("Permitir","M12 21 L3.5 12 C-1 5 7 1 12 7 C17 1 25 5 20.5 12 Z")

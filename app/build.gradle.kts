@@ -1,4 +1,12 @@
+import java.util.Properties
+
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+// The personal build must keep the certificate of the first installation or Android refuses the
+// update. Point `velo.keystore` in local.properties (or VELO_KEYSTORE) at that debug keystore;
+// without it, this machine's own debug keystore is used.
+val veloKeystore: String? = rootProject.file("local.properties").takeIf { it.isFile }
+    ?.let { file -> Properties().apply { file.inputStream().use { load(it) } }.getProperty("velo.keystore") }
+    ?: System.getenv("VELO_KEYSTORE")
 android {
     namespace = "com.alberto.velo"
     testBuildType = "release"
@@ -7,8 +15,8 @@ android {
         applicationId = "com.alberto.velo"
         minSdk = 29
         targetSdk = 36
-        versionCode = 8
-        versionName = "0.4.3"
+        versionCode = 9
+        versionName = "0.4.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
@@ -16,6 +24,9 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     testOptions { unitTests.isReturnDefaultValues = true }
+    signingConfigs { getByName("debug") { veloKeystore?.let { path ->
+        storeFile = file(path).also { require(it.isFile) { "velo.keystore no existe: $path" } }
+    } } }
     buildTypes { getByName("release") {
         signingConfig = signingConfigs.getByName("debug")
         isMinifyEnabled = true

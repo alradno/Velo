@@ -91,7 +91,7 @@ class MainActivity : ComponentActivity() {
         result.data?.data?.let { uri -> runCatching { contentResolver.query(uri, arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) pickedRule = NumberRule(value = it.getString(0), canonical = store.canonical(it.getString(0)), note = it.getString(1).orEmpty(), allow = contactAllow) } }.onFailure { toast("No se pudo leer el contacto") } }
     }
     override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); enableEdgeToEdge(); store = Store(this); refresh(); unlocked = !store.hasPin(); setContent { VeloTheme(state.settings) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { if (unlocked) { VeloAppScreen(this); if (setup.visible) SetupDialog(this) } else UnlockScreen(store) { unlocked = true } } } } }
-    override fun onResume() { super.onResume(); if (::store.isInitialized) { refresh(); setup.onResume(); if (store.hasPin()) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) } }
+    override fun onResume() { super.onResume(); if (::store.isInitialized) { refresh(); setup.onResume(); RoamingWatch.apply(this, state.settings.roamingWatch); if (store.hasPin()) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) } }
     override fun onStop() { setup.onStop(isChangingConfigurations); if (::store.isInitialized && store.hasPin() && !isChangingConfigurations) unlocked = false; super.onStop() }
     fun refresh() {
         state = store.load(); val generation = ++refreshGeneration
