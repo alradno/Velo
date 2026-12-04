@@ -34,9 +34,9 @@ import java.util.Locale
     val c=MaterialTheme.colorScheme
     VDialog(dismiss,{Text("Elige el día")},{Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            VTextButton({month=month.minusMonths(1)},Modifier.semanticsLabel("Mes anterior")){Text("‹",fontSize=25.sp)}
+            VTextButton({month=month.minusMonths(1)},Modifier.semanticsLabel("Mes anterior")){Icon(VeloIcons.ChevronLeft,null,Modifier.size(22.dp))}
             Text(month.format(DateTimeFormatter.ofPattern("MMMM yyyy",Locale("es"))),Modifier.weight(1f),fontSize=16.sp,fontWeight=FontWeight.Medium)
-            VTextButton({month=month.plusMonths(1)},Modifier.semanticsLabel("Mes siguiente")){Text("›",fontSize=25.sp)}
+            VTextButton({month=month.plusMonths(1)},Modifier.semanticsLabel("Mes siguiente")){Icon(VeloIcons.ChevronRight,null,Modifier.size(22.dp))}
         }
         Row {listOf("L","M","X","J","V","S","D").forEach {Box(Modifier.weight(1f).height(32.dp),contentAlignment=Alignment.Center){Text(it,fontSize=11.sp,color=c.onSurfaceVariant)}}}
         val offset=month.atDay(1).dayOfWeek.value-1

@@ -1,12 +1,12 @@
 {
-  "version": "0.4.2",
-  "apkSha256": "7d88b9442605d6310c26e9fde9f6bc9e956c5d919068449c658975e9d235138c",
+  "version": "0.4.3",
+  "apkSha256": "21262c66116811f44ff3bd0fe2a8ed8e60ecfd75372aa2325df126e30bfa27eb",
   "installedOn": "OPPO CPH2913 / Android 17 API 37",
   "source": "Velo-src",
   "unitTests": {
     "passed": 83,
     "failed": 0,
-    "testedVersion": "0.4.1"
+    "testedVersion": "0.4.2"
   },
   "localTelecomScenarios": {
     "maximumEvaluationMs": 18,
@@ -144,5 +144,11 @@
     "removed": true,
     "verified": "Release build and live settings UI on OPPO",
     "scope": "UI text only; no filtering or permission behavior changed"
+  },
+  "iconValidation": {
+    "file": "Velo-0.4.3-validacion.json",
+    "auditedVectors": 30,
+    "physicalOppoUiChecked": true,
+    "changedOnlyUi": true
   }
 }

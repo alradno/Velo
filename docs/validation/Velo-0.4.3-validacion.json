@@ -1,0 +1,71 @@
+{
+  "version": "0.4.3",
+  "versionCode": 8,
+  "date": "2026-10-27",
+  "apkSha256": "21262c66116811f44ff3bd0fe2a8ed8e60ecfd75372aa2325df126e30bfa27eb",
+  "installedOn": "OPPO CPH2913 / Android 17 API 37",
+  "releaseMinified": true,
+  "sameSigningCertificateAs042": true,
+  "visualReview": {
+    "originalVectors": 29,
+    "finalVectors": 30,
+    "sizesPx": [
+      17,
+      24,
+      64
+    ],
+    "geometricFixes": [
+      "Refresh",
+      "History",
+      "BarChart"
+    ],
+    "textGlyphReplacements": [
+      "Calendar previous month",
+      "Calendar next month",
+      "Schedule interval arrow",
+      "Active profile check"
+    ],
+    "roundStrokeWidth": 1.7,
+    "bitmapAssetsAddedToApp": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 31
+  },
+  "physicalUiChecks": [
+    "Activity refresh icon inspected",
+    "Navigation history icon inspected",
+    "History refresh retains History view",
+    "Statistics refresh retains Statistics view",
+    "Active profile vector and accessibility description",
+    "Schedule draft arrow inspected and cancelled",
+    "Calendar advances October to November and back to October",
+    "Calendar and simulator cancelled without saving",
+    "App left on Activity / History"
+  ],
+  "state": {
+    "historyRowsBefore": 17,
+    "historyRowsAfter": 17,
+    "callScreeningRoleRetained": true,
+    "protectionObservedEnabled": true,
+    "testCallsGenerated": 0,
+    "settingsChangedByUiTest": false,
+    "coreSourceFilesUnchanged": [
+      "RuleEngine.kt",
+      "Store.kt",
+      "Telephony.kt",
+      "HistoryDatabase.kt",
+      "HistoryModels.kt",
+      "HistoryPaging.kt",
+      "HistorySummaries.kt",
+      "RecentAttempts.kt",
+      "Readiness.kt",
+      "SetupController.kt"
+    ]
+  },
+  "scope": "Visual icon correction and bounded physical UI smoke; no new carrier-call, performance or full regression validation.",
+  "evidence": {
+    "comparison": "Velo-0.4.3-actividad-comparativa.png",
+    "vectorSheet": "Velo-0.4.3-iconos.png"
+  }
+}

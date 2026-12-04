@@ -2,7 +2,8 @@
 
 ## Estado actual
 
-- [Estado de validación de Velo 0.4.2](validation/Velo-estado-validacion.json).
+- [Estado de validación de Velo 0.4.3](validation/Velo-estado-validacion.json).
+- [Corrección y revisión de iconos, 0.4.3](Velo-0.4.3-iconos.md).
 - [Pruebas de voz y traducción del 27 de octubre](Velo-audio-pruebas-2026-10-27.md).
 - [Resultados estructurados de audio y traducción](validation/Velo-audio-resultados-2026-10-27.json).
 - [Investigación del asistente local](Velo-asistente-local-y-traduccion.md), con actualización enlazada al informe posterior.

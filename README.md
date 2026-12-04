@@ -2,7 +2,7 @@
 
 Aplicación Android personal para filtrar llamadas mediante reglas locales. Paquete: `com.alberto.velo`. Interfaz nativa Jetpack Compose; diseñada y observada en un OPPO con Android 17.
 
-**Versión actual: 0.4.2 (código 7).** Bloqueo por reglas, listas de permitir/bloquear, horarios, perfiles, historial sin caducidad opcional, estadísticas y diagnóstico de permisos al abrir. Los APK y símbolos están en [Releases](https://github.com/alradno/Velo/releases/tag/v0.4.2).
+**Versión de esta copia: 0.4.3 (código 8).** Bloqueo por reglas, listas de permitir/bloquear, horarios, perfiles, historial sin caducidad opcional, estadísticas y diagnóstico de permisos al abrir. La 0.4.3 corrige y unifica los iconos; la última publicación en GitHub al preparar este cambio es [0.4.2](https://github.com/alradno/Velo/releases/tag/v0.4.2).
 
 El asistente que pregunta nombre/motivo y la traducción de llamadas están en investigación. Un laboratorio separado ya ha procesado voz francesa sintética, la ha transcrito con el reconocedor local del OPPO y ha traducido el texto al español. **El audio bidireccional real de SIM y la recepción automática todavía no están validados ni integrados en Velo.**
 
@@ -104,3 +104,7 @@ Validación 0.4.1: 83 pruebas JVM (12 nuevas sobre diagnóstico y solicitudes) y
 ## Ajuste de texto (0.4.2)
 
 Se retiró el aviso informativo «Velo funciona como filtro…» de Ajustes. Se conserva el diagnóstico de permisos, las advertencias de configuración pendiente y el comportamiento del motor. La entrega 0.4.2 se compiló y comprobó visualmente en el OPPO; las verificaciones físicas e instrumentadas anteriores mantienen el alcance documentado de su versión.
+
+## Corrección de iconos (0.4.3)
+
+Actualizar se construye con dos arcos completos y sus puntas continuas. Historial usa un arco circular con la flecha alineada; las tres barras de Estadísticas tienen contornos cerrados. El calendario, el editor de horarios y la selección de perfiles utilizan vectores propios en lugar de caracteres tipográficos. Se conserva la familia de trazo redondo de 1,7 unidades y los tamaños de los controles. Véase [la revisión visual y funcional](docs/Velo-0.4.3-iconos.md).
