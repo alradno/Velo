@@ -2,7 +2,7 @@
 
 Aplicación Android personal para filtrar llamadas mediante reglas locales. Paquete: `com.alberto.velo`. Interfaz nativa Jetpack Compose; diseñada y observada en un OPPO con Android 17.
 
-**Versión de esta copia: 0.4.3 (código 8).** Bloqueo por reglas, listas de permitir/bloquear, horarios, perfiles, historial sin caducidad opcional, estadísticas y diagnóstico de permisos al abrir. La 0.4.3 corrige y unifica los iconos; la última publicación en GitHub al preparar este cambio es [0.4.2](https://github.com/alradno/Velo/releases/tag/v0.4.2).
+**Versión actual: 0.4.3 (código 8).** Bloqueo por reglas, listas de permitir/bloquear, horarios, perfiles, historial sin caducidad opcional, estadísticas y diagnóstico de permisos al abrir. La 0.4.3 corrige y unifica los iconos. Los APK y símbolos están en [Releases](https://github.com/alradno/Velo/releases/tag/v0.4.3).
 
 El asistente que pregunta nombre/motivo y la traducción de llamadas están en investigación. Un laboratorio separado ya ha procesado voz francesa sintética, la ha transcrito con el reconocedor local del OPPO y ha traducido el texto al español. **El audio bidireccional real de SIM y la recepción automática todavía no están validados ni integrados en Velo.**
 
